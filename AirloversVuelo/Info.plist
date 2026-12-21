@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>es</string>
+    <key>CFBundleDisplayName</key>
+    <string>Airlovers</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+
+    <!--
+      PERMISOS DE UBICACIÓN
+      Los cuatro textos son obligatorios si la app los pide; si falta uno,
+      iOS cierra la app al solicitarlo. Apple revisa estos textos y rechaza
+      los vagos: tienen que explicar para qué se usa la ubicación.
+
+      "Always" es el que hace falta para que el GPS siga en vuelo cuando el
+      piloto guarda el teléfono en el bolsillo. Es también el que más revisa
+      Apple: por eso el texto explica el uso real (grabar el vuelo).
+    -->
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Para grabar tu vuelo y avisar al club cuándo despegas y aterrizas.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>La bitácora necesita la ubicación también con la pantalla apagada: el vuelo dura 20 minutos y el teléfono va guardado en el bolsillo o en el arnés.</string>
+    <key>NSLocationAlwaysUsageDescription</key>
+    <string>La bitácora graba el recorrido del vuelo aunque el teléfono esté en el bolsillo, para que el club tenga el track completo.</string>
+
+    <!--
+      MODOS EN SEGUNDO PLANO
+      "location" es lo que permite que iOS no suspenda la app mientras se
+      graba el vuelo. Sin esta clave, el GPS se apaga a los pocos minutos de
+      guardar el teléfono y el track queda cortado.
+    -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>location</string>
+    </array>
+
+    <!-- La app es solo vertical: el piloto la usa de pie. -->
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+
+    <key>UIRequiresFullScreen</key>
+    <false/>
+    <key>UILaunchScreen</key>
+    <dict/>
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+    </dict>
+</dict>
+</plist>

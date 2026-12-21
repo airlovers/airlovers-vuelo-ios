@@ -1,0 +1,24 @@
+# Basura de macOS y Xcode
+.DS_Store
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# El .xcodeproj NO se versiona: se genera con `xcodegen generate` desde
+# project.yml. Versionarlo llenaría el repo de un binario que cambia con cada
+# toque en Xcode.
+*.xcodeproj/
+
+# Certificados y perfiles: NUNCA al repositorio.
+*.p12
+*.mobileprovision
+*.cer
+*.pem
+*.key
+
+# Zips y registros de compilación
+*.zip
+compilacion.txt
+errores.txt

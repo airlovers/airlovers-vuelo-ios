@@ -1,0 +1,51 @@
+# XcodeGen — genera el .xcodeproj desde este archivo
+#
+# POR QUÉ UN project.yml Y NO UN .xcodeproj EN EL REPOSITORIO
+# El .xcodeproj es un archivo binario que cambia con cada toque en Xcode y
+# genera conflictos imposibles de revisar. Con XcodeGen, el proyecto se
+# regenera con un comando desde esta descripción de texto:
+#
+#     brew install xcodegen
+#     xcodegen generate
+#
+# Y así el proyecto se puede revisar, versionar y reconstruir en cualquier Mac.
+
+name: AirloversVuelo
+
+options:
+  bundleIdPrefix: org.airlovers
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: es
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    # Idioma de la app: español. Apple revisa que el idioma declarado
+    # coincida con los textos visibles.
+    DEVELOPMENT_LANGUAGE: es
+
+targets:
+  AirloversVuelo:
+    type: application
+    platform: iOS
+    sources:
+      - path: AirloversVuelo/Sources
+    info:
+      path: AirloversVuelo/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.airlovers.vuelo
+        PRODUCT_NAME: Airlovers
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        # Firma automática: Xcode elige el equipo a partir de la cuenta de
+        # desarrollador que esté dada de alta en el Mac.
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: "AMQ9G3G282"   # cuenta de Javier Florez (aprobada 20/12/2026)
+        TARGETED_DEVICE_FAMILY: "1"   # solo iPhone
+        ENABLE_BITCODE: NO
+        # Sin esto, el GPS de segundo plano no se activa al instalar desde
+        # TestFlight en algunos iOS.
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: NO
