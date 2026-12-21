@@ -1,0 +1,24 @@
+name: Prueba runner Intel
+
+# Los reportes de diciembre de 2026 hablan de problemas con los runners macOS
+# ARM64 (macos-14 y macos-15 sobre Apple Silicon): el job se queda en cola y
+# se cancela sin ejecutar un solo paso.
+#
+# Los runners Intel (macos-13) son otra infraestructura. Si este arranca y los
+# macos-14/15 no, el problema es la plataforma ARM64 de GitHub, no la cuenta
+# de Javier. Y además serviría igual para compilar: Xcode 15 en Intel compila
+# perfectamente una app para iOS 16.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  intel:
+    runs-on: macos-13
+    timeout-minutes: 10
+    steps:
+      - name: Saludar desde el Mac Intel
+        run: |
+          echo "Runner macOS Intel funcionando"
+          sw_vers
+          xcodebuild -version
