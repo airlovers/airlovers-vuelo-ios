@@ -1,0 +1,30 @@
+name: Prueba de runner
+
+# Flujo mínimo para comprobar si la cuenta de GitHub puede ejecutar Actions.
+# El runner de Linux es gratis e ilimitado en repositorios públicos y cuenta
+# con 2.000 minutos al mes en privados, así que si ESTE funciona y el de macOS
+# no, el problema es la cuota de macOS, no la cuenta ni el repositorio.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  hola:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Saludar
+        run: |
+          echo "Runner de Linux funcionando"
+          uname -a
+          date
+
+  mac:
+    runs-on: macos-14
+    timeout-minutes: 10
+    steps:
+      - name: Saludar desde el Mac
+        run: |
+          echo "Runner de macOS funcionando"
+          sw_vers
+          xcodebuild -version
